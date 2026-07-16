@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cream: #fbf8f1;
+
+  --color-matcha-50: #f4f7ed;
+  --color-matcha-100: #e8eeda;
+  --color-matcha-200: #d3e0bc;
+  --color-matcha-300: #b7cc94;
+  --color-matcha-400: #9cb876;
+  --color-matcha-500: #7fa05a;
+  --color-matcha-600: #668049;
+  --color-matcha-700: #4f6339;
+  --color-matcha-800: #3a4a2b;
+  --color-matcha-900: #28331e;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, Roboto, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  touch-action: manipulation;
+}
+
+body {
+  margin: 0;
+  background: var(--color-cream);
+  color: #33322e;
+  font-family: var(--font-sans);
+}
+
+input,
+textarea,
+button {
+  font-family: inherit;
+}
+
+/* iOS zooms into inputs with font-size below 16px on focus — keep all
+   form fields at 16px so the viewport never auto-zooms. */
+input,
+textarea,
+select {
+  font-size: 16px;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

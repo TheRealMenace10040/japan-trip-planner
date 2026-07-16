@@ -1,0 +1,20 @@
+<svg width="800" height="260" viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bge" x1="0" y1="0" x2="800" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E8EEDA"/>
+      <stop offset="1" stop-color="#D3E0BC"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="260" fill="url(#bge)"/>
+  <circle cx="680" cy="50" r="70" fill="#FFB7C5" opacity="0.35"/>
+  <circle cx="90" cy="220" r="90" fill="#7FA05A" opacity="0.2"/>
+  <!-- coin stack -->
+  <g transform="translate(320,50)">
+    <ellipse cx="80" cy="140" rx="90" ry="22" fill="#4F6339"/>
+    <ellipse cx="80" cy="120" rx="90" ry="22" fill="#668049"/>
+    <ellipse cx="80" cy="100" rx="90" ry="22" fill="#7FA05A"/>
+    <ellipse cx="80" cy="80" rx="90" ry="22" fill="#8BA86A"/>
+    <ellipse cx="80" cy="60" rx="90" ry="22" fill="#9CB876"/>
+    <text x="80" y="68" font-family="Georgia, serif" font-size="26" fill="#FBF8F1" text-anchor="middle">¥</text>
+  </g>
+</svg>

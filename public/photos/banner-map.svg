@@ -1,0 +1,17 @@
+<svg width="800" height="260" viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgm" x1="0" y1="0" x2="800" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#E8EEDA"/>
+      <stop offset="1" stop-color="#D3E0BC"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="260" fill="url(#bgm)"/>
+  <circle cx="130" cy="200" r="80" fill="#FFB7C5" opacity="0.35"/>
+  <circle cx="690" cy="60" r="70" fill="#7FA05A" opacity="0.2"/>
+  <!-- map pin -->
+  <g transform="translate(360,40)">
+    <path d="M40 0 C62 0 80 18 80 40 C80 70 40 120 40 120 C40 120 0 70 0 40 C0 18 18 0 40 0 Z" fill="#4F6339"/>
+    <circle cx="40" cy="40" r="18" fill="#FBF8F1"/>
+  </g>
+  <path d="M150 220 Q400 150 650 210" stroke="#4F6339" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round" fill="none" opacity="0.6"/>
+</svg>
