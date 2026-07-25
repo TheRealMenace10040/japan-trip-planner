@@ -6,6 +6,7 @@ import { TRIP_DATES } from './data/dates';
 import { ItineraryTab } from './components/ItineraryTab';
 import { PackingExpensesTab } from './components/PackingExpensesTab';
 import { MapView } from './components/MapView';
+import { DiceTab } from './components/DiceTab';
 import { BottomNav } from './components/BottomNav';
 
 function App() {
@@ -59,6 +60,7 @@ function App() {
           />
         )}
         {tab === 'map' && <MapView events={events} selectedDate={selectedDate} onSelectDate={setSelectedDate} />}
+        {tab === 'dice' && <DiceTab />}
       </main>
 
       <BottomNav active={tab} onChange={setTab} />

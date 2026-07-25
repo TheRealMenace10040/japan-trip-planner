@@ -44,4 +44,4 @@ export interface Expense {
   created_at?: string;
 }
 
-export type AppTab = 'itinerary' | 'packing-expenses' | 'map';
+export type AppTab = 'itinerary' | 'packing-expenses' | 'map' | 'dice';

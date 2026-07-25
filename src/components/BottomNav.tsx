@@ -4,6 +4,7 @@ const TABS: { key: AppTab; label: string; icon: string }[] = [
   { key: 'itinerary', label: 'Itinerary', icon: '🗓️' },
   { key: 'packing-expenses', label: 'Packing / Expenses', icon: '🎒' },
   { key: 'map', label: 'Map', icon: '🗺️' },
+  { key: 'dice', label: 'Dice', icon: '🎲' },
 ];
 
 interface Props {
