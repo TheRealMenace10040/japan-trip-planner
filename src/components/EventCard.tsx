@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import type { ItineraryEvent } from '../types';
 import { CATEGORY_STYLE } from '../lib/categories';
-import { appleMapsUrl, formatTimeRange } from '../lib/format';
+import { appleMapsUrl, formatDateRange, formatTimeRange } from '../lib/format';
+import { openAttachment } from '../lib/attachments';
 
 interface Props {
   event: ItineraryEvent;
@@ -25,6 +26,11 @@ export function EventCard({ event, onEdit, onDelete }: Props) {
               <span>{style.icon}</span>
               {event.category}
             </span>
+            {event.category === 'Lodging' && event.end_date && (
+              <span className="inline-flex items-center rounded-full bg-stone-100 px-2 py-0.5 text-[11px] font-medium text-stone-500">
+                {formatDateRange(event.date, event.end_date)}
+              </span>
+            )}
           </div>
           <h3 className="mt-1.5 font-semibold text-stone-800 leading-snug break-words">{event.title}</h3>
           {event.location && (
@@ -38,6 +44,19 @@ export function EventCard({ event, onEdit, onDelete }: Props) {
             </a>
           )}
           {event.notes && <p className="mt-1.5 text-sm text-stone-500 break-words">{event.notes}</p>}
+          {event.attachments.length > 0 && (
+            <div className="mt-1.5 flex flex-wrap gap-1.5">
+              {event.attachments.map((a) => (
+                <button
+                  key={a.path}
+                  onClick={() => openAttachment(a)}
+                  className="max-w-[160px] truncate rounded-full border border-stone-200 bg-white px-2 py-0.5 text-[11px] text-stone-500 active:opacity-60"
+                >
+                  📎 {a.name}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 

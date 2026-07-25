@@ -1,23 +1,37 @@
-import { useState } from 'react';
-import type { EventCategory, ItineraryEvent } from '../types';
+import { useMemo, useState } from 'react';
+import type { Attachment, EventCategory, ItineraryEvent } from '../types';
 import { EVENT_CATEGORIES, CATEGORY_STYLE } from '../lib/categories';
+import { formatTime } from '../lib/format';
+import { AttachmentPicker } from './AttachmentPicker';
 
 interface Props {
   date: string;
+  events: ItineraryEvent[];
   initial?: ItineraryEvent;
   onSave: (event: ItineraryEvent) => void;
   onClose: () => void;
 }
 
-export function EventForm({ date, initial, onSave, onClose }: Props) {
+const QUICK_TIMES = ['07:00', '08:00', '09:00', '10:00', '12:00', '14:00', '16:00', '18:00', '19:00', '20:00'];
+
+export function EventForm({ date, events, initial, onSave, onClose }: Props) {
   const [title, setTitle] = useState(initial?.title ?? '');
   const [category, setCategory] = useState<EventCategory>(initial?.category ?? 'Sightseeing');
   const [startTime, setStartTime] = useState(initial?.start_time ?? '09:00');
   const [endTime, setEndTime] = useState(initial?.end_time ?? '');
+  const [endDate, setEndDate] = useState(initial?.end_date ?? '');
   const [location, setLocation] = useState(initial?.location ?? '');
   const [notes, setNotes] = useState(initial?.notes ?? '');
+  const [attachments, setAttachments] = useState<Attachment[]>(initial?.attachments ?? []);
 
+  const isLodging = category === 'Lodging';
   const canSave = title.trim().length > 0;
+
+  const pastLocations = useMemo(() => {
+    const set = new Set<string>();
+    for (const e of events) if (e.location) set.add(e.location);
+    return Array.from(set).sort();
+  }, [events]);
 
   function handleSave() {
     if (!canSave) return;
@@ -25,11 +39,13 @@ export function EventForm({ date, initial, onSave, onClose }: Props) {
       id: initial?.id ?? crypto.randomUUID(),
       date,
       start_time: startTime,
-      end_time: endTime || null,
+      end_time: isLodging ? null : endTime || null,
       title: title.trim(),
       location: location.trim() || null,
       notes: notes.trim() || null,
       category,
+      end_date: isLodging ? endDate || null : null,
+      attachments,
     });
   }
 
@@ -45,7 +61,7 @@ export function EventForm({ date, initial, onSave, onClose }: Props) {
           <h2 className="text-lg font-semibold text-stone-800">{initial ? 'Edit Event' : 'New Event'}</h2>
 
           <label className="mt-4 block text-xs font-medium text-stone-500">Category</label>
-          <div className="mt-1.5 flex gap-2 flex-wrap">
+          <div className="mt-1.5 flex gap-2 overflow-x-auto pb-1 scrollbar-none">
             {EVENT_CATEGORIES.map((c) => {
               const active = c === category;
               const style = CATEGORY_STYLE[c];
@@ -53,7 +69,7 @@ export function EventForm({ date, initial, onSave, onClose }: Props) {
                 <button
                   key={c}
                   onClick={() => setCategory(c)}
-                  className={`rounded-full px-3 py-1.5 text-sm font-medium border ${
+                  className={`shrink-0 rounded-full px-3 py-1.5 text-sm font-medium border ${
                     active ? `${style.badge} border-transparent` : 'border-stone-200 text-stone-500'
                   }`}
                 >
@@ -74,7 +90,24 @@ export function EventForm({ date, initial, onSave, onClose }: Props) {
 
           <div className="mt-4 flex gap-3">
             <div className="flex-1">
-              <label className="block text-xs font-medium text-stone-500">Start time</label>
+              <label className="block text-xs font-medium text-stone-500">
+                {isLodging ? 'Check-in time' : 'Start time'}
+              </label>
+              <div className="mt-1.5 flex gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+                {QUICK_TIMES.map((t) => (
+                  <button
+                    key={t}
+                    onClick={() => setStartTime(t)}
+                    className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-medium border ${
+                      startTime === t
+                        ? 'border-transparent bg-matcha-600 text-white'
+                        : 'border-stone-200 text-stone-500'
+                    }`}
+                  >
+                    {formatTime(t)}
+                  </button>
+                ))}
+              </div>
               <input
                 type="time"
                 value={startTime}
@@ -82,24 +115,45 @@ export function EventForm({ date, initial, onSave, onClose }: Props) {
                 className="mt-1.5 w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-[15px] text-stone-800 outline-none focus:border-matcha-400"
               />
             </div>
-            <div className="flex-1">
-              <label className="block text-xs font-medium text-stone-500">End time (optional)</label>
+            {!isLodging && (
+              <div className="flex-1">
+                <label className="block text-xs font-medium text-stone-500">End time (optional)</label>
+                <input
+                  type="time"
+                  value={endTime}
+                  onChange={(e) => setEndTime(e.target.value)}
+                  className="mt-[26px] w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-[15px] text-stone-800 outline-none focus:border-matcha-400"
+                />
+              </div>
+            )}
+          </div>
+
+          {isLodging && (
+            <>
+              <label className="mt-4 block text-xs font-medium text-stone-500">Check-out date (optional)</label>
               <input
-                type="time"
-                value={endTime}
-                onChange={(e) => setEndTime(e.target.value)}
+                type="date"
+                value={endDate}
+                min={date}
+                onChange={(e) => setEndDate(e.target.value)}
                 className="mt-1.5 w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-[15px] text-stone-800 outline-none focus:border-matcha-400"
               />
-            </div>
-          </div>
+            </>
+          )}
 
           <label className="mt-4 block text-xs font-medium text-stone-500">Location</label>
           <input
             value={location}
             onChange={(e) => setLocation(e.target.value)}
             placeholder="e.g. Fushimi Inari-taisha, Kyoto"
+            list="event-location-options"
             className="mt-1.5 w-full rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-[15px] text-stone-800 outline-none focus:border-matcha-400"
           />
+          <datalist id="event-location-options">
+            {pastLocations.map((l) => (
+              <option key={l} value={l} />
+            ))}
+          </datalist>
 
           <label className="mt-4 block text-xs font-medium text-stone-500">Notes</label>
           <textarea
@@ -109,6 +163,9 @@ export function EventForm({ date, initial, onSave, onClose }: Props) {
             placeholder="Reservation info, tips, reminders…"
             className="mt-1.5 w-full resize-none rounded-xl border border-stone-200 bg-white px-3.5 py-2.5 text-[15px] text-stone-800 outline-none focus:border-matcha-400"
           />
+
+          <label className="mt-4 block text-xs font-medium text-stone-500">Attachments</label>
+          <AttachmentPicker attachments={attachments} onChange={setAttachments} />
 
           <div className="mt-6 flex gap-3">
             <button

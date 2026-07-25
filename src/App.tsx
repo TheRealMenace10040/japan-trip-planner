@@ -2,6 +2,7 @@ import { useState } from 'react';
 import type { AppTab, Expense, ItineraryEvent, PackingItem } from './types';
 import { useSyncedTable } from './hooks/useSyncedTable';
 import { MOCK_EVENTS, MOCK_EXPENSES, MOCK_PACKING } from './data/mockData';
+import { TRIP_DATES } from './data/dates';
 import { ItineraryTab } from './components/ItineraryTab';
 import { PackingExpensesTab } from './components/PackingExpensesTab';
 import { MapView } from './components/MapView';
@@ -9,6 +10,7 @@ import { BottomNav } from './components/BottomNav';
 
 function App() {
   const [tab, setTab] = useState<AppTab>('itinerary');
+  const [selectedDate, setSelectedDate] = useState(TRIP_DATES[0].date);
 
   const {
     rows: events,
@@ -41,6 +43,8 @@ function App() {
             updateEvent={updateEvent}
             deleteEvent={deleteEvent}
             isCloudConnected={isCloudConnected}
+            selectedDate={selectedDate}
+            onSelectDate={setSelectedDate}
           />
         )}
         {tab === 'packing-expenses' && (
@@ -54,7 +58,7 @@ function App() {
             deleteExpense={deleteExpense}
           />
         )}
-        {tab === 'map' && <MapView events={events} />}
+        {tab === 'map' && <MapView events={events} selectedDate={selectedDate} onSelectDate={setSelectedDate} />}
       </main>
 
       <BottomNav active={tab} onChange={setTab} />

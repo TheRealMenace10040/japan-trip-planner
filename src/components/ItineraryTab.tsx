@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { ItineraryEvent } from '../types';
-import { TRIP_DATES, TRIP_START_LABEL, TRIP_END_LABEL } from '../data/dates';
+import { TRIP_START_LABEL, TRIP_END_LABEL } from '../data/dates';
 import { DaySelector } from './DaySelector';
 import { EventCard } from './EventCard';
 import { EventForm } from './EventForm';
@@ -11,10 +11,19 @@ interface Props {
   updateEvent: (id: string, patch: Partial<ItineraryEvent>) => void;
   deleteEvent: (id: string) => void;
   isCloudConnected: boolean;
+  selectedDate: string;
+  onSelectDate: (date: string) => void;
 }
 
-export function ItineraryTab({ events, addEvent, updateEvent, deleteEvent, isCloudConnected }: Props) {
-  const [selectedDate, setSelectedDate] = useState(TRIP_DATES[0].date);
+export function ItineraryTab({
+  events,
+  addEvent,
+  updateEvent,
+  deleteEvent,
+  isCloudConnected,
+  selectedDate,
+  onSelectDate,
+}: Props) {
   const [editing, setEditing] = useState<ItineraryEvent | null>(null);
   const [creating, setCreating] = useState(false);
 
@@ -50,7 +59,7 @@ export function ItineraryTab({ events, addEvent, updateEvent, deleteEvent, isClo
       </div>
 
       <div className="shrink-0 border-b border-matcha-100 bg-cream">
-        <DaySelector selectedDate={selectedDate} onSelect={setSelectedDate} />
+        <DaySelector selectedDate={selectedDate} onSelect={onSelectDate} />
       </div>
 
       <div className="flex-1 overflow-y-auto px-4 py-4">
@@ -81,6 +90,7 @@ export function ItineraryTab({ events, addEvent, updateEvent, deleteEvent, isClo
       {(creating || editing) && (
         <EventForm
           date={selectedDate}
+          events={events}
           initial={editing ?? undefined}
           onClose={() => {
             setCreating(false);

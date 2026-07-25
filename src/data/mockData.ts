@@ -22,6 +22,8 @@ export const MOCK_EVENTS: ItineraryEvent[] = [
     location: 'Narita International Airport',
     notes: 'Grab pocket wifi / IC card at the arrivals hall before the train.',
     category: 'Transit',
+    end_date: null,
+    attachments: [],
   },
   {
     id: id(),
@@ -32,6 +34,8 @@ export const MOCK_EVENTS: ItineraryEvent[] = [
     location: 'Shinjuku, Tokyo',
     notes: null,
     category: 'Lodging',
+    end_date: day3,
+    attachments: [],
   },
   {
     id: id(),
@@ -42,6 +46,8 @@ export const MOCK_EVENTS: ItineraryEvent[] = [
     location: 'Tokyo Station Ramen Street',
     notes: 'Jet-lag dinner, expect a short queue.',
     category: 'Food',
+    end_date: null,
+    attachments: [],
   },
   {
     id: id(),
@@ -52,6 +58,8 @@ export const MOCK_EVENTS: ItineraryEvent[] = [
     location: 'Shinjuku Gyoen',
     notes: 'Entry is cash or IC card, ¥500.',
     category: 'Sightseeing',
+    end_date: null,
+    attachments: [],
   },
   {
     id: id(),
@@ -62,6 +70,8 @@ export const MOCK_EVENTS: ItineraryEvent[] = [
     location: 'Shibuya',
     notes: null,
     category: 'Food',
+    end_date: null,
+    attachments: [],
   },
   {
     id: id(),
@@ -72,6 +82,8 @@ export const MOCK_EVENTS: ItineraryEvent[] = [
     location: 'Shibuya Sky',
     notes: 'Book sunset slot in advance.',
     category: 'Sightseeing',
+    end_date: null,
+    attachments: [],
   },
   {
     id: id(),
@@ -82,6 +94,8 @@ export const MOCK_EVENTS: ItineraryEvent[] = [
     location: 'Asakusa',
     notes: 'Go early to beat the crowds.',
     category: 'Sightseeing',
+    end_date: null,
+    attachments: [],
   },
 ];
 
@@ -105,5 +119,6 @@ export const MOCK_EXPENSES: Expense[] = [
     amount_jpy: 8500,
     paid_by: 'Traveler 1',
     date: day1,
+    attachments: [],
   },
 ];
