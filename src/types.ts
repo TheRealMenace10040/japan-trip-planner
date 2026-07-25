@@ -1,5 +1,10 @@
 export type EventCategory = 'Food' | 'Transit' | 'Sightseeing' | 'Lodging';
 
+export interface Attachment {
+  path: string; // object key within the private "attachments" Supabase Storage bucket
+  name: string; // original filename, shown in the UI
+}
+
 export interface ItineraryEvent {
   id: string;
   date: string; // 'YYYY-MM-DD'
@@ -9,6 +14,8 @@ export interface ItineraryEvent {
   location: string | null;
   notes: string | null;
   category: EventCategory;
+  end_date: string | null; // 'YYYY-MM-DD', Lodging only — check-out date for a multi-night stay
+  attachments: Attachment[];
   created_at?: string;
 }
 
@@ -33,7 +40,8 @@ export interface Expense {
   amount_jpy: number;
   paid_by: string;
   date: string;
+  attachments: Attachment[];
   created_at?: string;
 }
 
-export type AppTab = 'itinerary' | 'packing-expenses' | 'map';
+export type AppTab = 'itinerary' | 'packing-expenses' | 'map' | 'dice';

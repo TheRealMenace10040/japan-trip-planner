@@ -1,17 +1,16 @@
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import type { ItineraryEvent } from '../types';
-import { TRIP_DATES } from '../data/dates';
 import { DaySelector } from './DaySelector';
 import { CATEGORY_STYLE } from '../lib/categories';
 import { appleMapsUrl, formatTime } from '../lib/format';
 
 interface Props {
   events: ItineraryEvent[];
+  selectedDate: string;
+  onSelectDate: (date: string) => void;
 }
 
-export function MapView({ events }: Props) {
-  const [selectedDate, setSelectedDate] = useState(TRIP_DATES[0].date);
-
+export function MapView({ events, selectedDate, onSelectDate }: Props) {
   const pins = useMemo(
     () =>
       events
@@ -30,7 +29,7 @@ export function MapView({ events }: Props) {
       </div>
 
       <div className="shrink-0 border-b border-matcha-100 bg-cream">
-        <DaySelector selectedDate={selectedDate} onSelect={setSelectedDate} />
+        <DaySelector selectedDate={selectedDate} onSelect={onSelectDate} />
       </div>
 
       <div className="flex-1 overflow-y-auto px-4 py-4">

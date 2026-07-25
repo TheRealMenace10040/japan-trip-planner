@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
-import type { Expense } from '../types';
+import type { Attachment, Expense } from '../types';
 import { useTravelers } from '../hooks/useTravelers';
 import { yen } from '../lib/format';
 import { TRIP_DATES } from '../data/dates';
+import { openAttachment } from '../lib/attachments';
+import { AttachmentPicker } from './AttachmentPicker';
 
 interface Props {
   expenses: Expense[];
@@ -16,6 +18,7 @@ export function ExpenseTracker({ expenses, addExpense, deleteExpense }: Props) {
   const [amount, setAmount] = useState('');
   const [paidBy, setPaidBy] = useState(travelers[0]);
   const [renaming, setRenaming] = useState(false);
+  const [attachments, setAttachments] = useState<Attachment[]>([]);
 
   const total = useMemo(() => expenses.reduce((sum, e) => sum + e.amount_jpy, 0), [expenses]);
   const perPerson = total / 2;
@@ -35,9 +38,11 @@ export function ExpenseTracker({ expenses, addExpense, deleteExpense }: Props) {
       amount_jpy: Math.round(amt),
       paid_by: paidBy,
       date: TRIP_DATES[0].date,
+      attachments,
     });
     setLabel('');
     setAmount('');
+    setAttachments([]);
   }
 
   return (
@@ -106,6 +111,7 @@ export function ExpenseTracker({ expenses, addExpense, deleteExpense }: Props) {
             </button>
           ))}
         </div>
+        <AttachmentPicker attachments={attachments} onChange={setAttachments} />
         <button
           onClick={submit}
           className="mt-3 w-full rounded-xl bg-matcha-600 py-2.5 text-sm font-semibold text-white active:bg-matcha-700"
@@ -119,17 +125,32 @@ export function ExpenseTracker({ expenses, addExpense, deleteExpense }: Props) {
           .slice()
           .reverse()
           .map((e) => (
-            <div key={e.id} className="flex items-center justify-between rounded-xl bg-white border border-matcha-100 px-3.5 py-2.5">
-              <div>
-                <p className="text-sm font-medium text-stone-700">{e.label}</p>
-                <p className="text-xs text-stone-400">Paid by {e.paid_by}</p>
+            <div key={e.id} className="rounded-xl bg-white border border-matcha-100 px-3.5 py-2.5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-sm font-medium text-stone-700">{e.label}</p>
+                  <p className="text-xs text-stone-400">Paid by {e.paid_by}</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-semibold text-stone-700">{yen(e.amount_jpy)}</span>
+                  <button onClick={() => deleteExpense(e.id)} className="px-1 text-stone-300 active:text-stone-500">
+                    ✕
+                  </button>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-semibold text-stone-700">{yen(e.amount_jpy)}</span>
-                <button onClick={() => deleteExpense(e.id)} className="px-1 text-stone-300 active:text-stone-500">
-                  ✕
-                </button>
-              </div>
+              {e.attachments.length > 0 && (
+                <div className="mt-1.5 flex flex-wrap gap-1.5">
+                  {e.attachments.map((a) => (
+                    <button
+                      key={a.path}
+                      onClick={() => openAttachment(a)}
+                      className="max-w-[160px] truncate rounded-full border border-stone-200 bg-cream px-2 py-0.5 text-[11px] text-stone-500 active:opacity-60"
+                    >
+                      📎 {a.name}
+                    </button>
+                  ))}
+                </div>
+              )}
             </div>
           ))}
       </div>
